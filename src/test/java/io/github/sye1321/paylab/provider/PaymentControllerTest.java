@@ -12,8 +12,8 @@ import io.github.sye1321.paylab.run.TestRunId;
 import io.github.sye1321.paylab.webhook.JdbcWebhookStore;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -31,16 +31,16 @@ class PaymentControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @MockBean
+    @MockitoBean
     private JdbcProviderPaymentStore paymentStore;
 
-    @MockBean
+    @MockitoBean
     private JdbcTestRunStore testRunStore;
 
-    @MockBean
+    @MockitoBean
     private JdbcRunEventStore runEvents;
 
-    @MockBean
+    @MockitoBean
     private JdbcWebhookStore webhookStore;
 
     @Test
